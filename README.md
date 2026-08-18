@@ -1,240 +1,279 @@
-Hindustan Petroleum Display Controller
+# Hindustan Petroleum Display Controller
 
-Android application developed in Java for managing Hindustan Petroleum digital display boards through an ESP32-based controller over Wi-Fi.
+Android application developed in Java for monitoring and managing Hindustan Petroleum digital display systems using ESP32-based IoT devices and Wi-Fi communication.
 
-Overview
+---
 
-Hindustan Petroleum Display Controller is designed to manage digital fuel and information displays used at petroleum stations. The application provides an operator-friendly interface for updating fuel-related information, managing scrolling messages, configuring display content, and communicating with the connected display controller.
+## Overview
 
-The Android application communicates with the display hardware through Wi-Fi, enabling fast and reliable updates to the connected LED display system.
+Hindustan Petroleum Display Controller is an Android-based display management solution designed to control and update digital display boards used in petroleum stations.
 
-Features
+The application provides an operator-friendly interface for managing display information, updating fuel-related content, controlling scrolling messages, monitoring ESP32 connectivity, and synchronizing information with the connected digital display system.
 
-Fuel Information Management
+The system is suitable for petroleum stations, fuel price displays, customer information boards, promotional displays, and other LED-based digital signage applications.
 
-Update fuel-related display information
+---
 
-Manage multiple display values
+## Features
 
-Real-time content updates
+### Real-Time Display Management
 
-Instant synchronization with the display controller
+* Real-time display content updates
+* Multiple display field management
+* Instant content synchronization
+* Dynamic display refresh
 
-Scrolling Text Management
+### Fuel Information Management
 
-Configure scrolling messages
+* Fuel-related information display
+* Display value management
+* Real-time information updates
+* Quick modification of display values
 
-Update announcements and information
+### Scrolling Text Management
 
-Dynamic scrolling content
+* Dynamic scrolling text support
+* Real-time scrolling message updates
+* Promotional message display
+* Customer information announcements
 
-Real-time message transmission
+### ESP32 Device Communication
 
-Display Management
+* ESP32-based display controller integration
+* Wi-Fi-based device communication
+* Device connectivity monitoring
+* Real-time data transmission
 
-Manage multiple display fields
+### Display Status Monitoring
 
-Modify display content quickly
+* Device connection status
+* Network connectivity monitoring
+* Display communication status
+* Instant connection verification
 
-Send updated information to the display
+### Dashboard Interface
 
-Refresh display content when required
+* User-friendly Android interface
+* Display information management
+* Configuration controls
+* Real-time status information
 
-Device Connectivity
+### Local Configuration Storage
 
-Wi-Fi-based communication with the display controller
+* SharedPreferences integration
+* Persistent application settings
+* Automatic configuration restoration
+* Local display data storage
 
-ESP32 device connectivity
+---
 
-Network status verification
+## Technology Stack
 
-Reliable communication between Android device and display hardware
+### Frontend
 
-Local Data Persistence
+* Android XML Layouts
+* Material Design Components
 
-Store application configuration locally
+### Backend Logic
 
-Restore saved values after application restart
+* Java
 
-Maintain display-related settings using local storage
+### Communication
 
-System Architecture
+* Wi-Fi
+* HTTP Communication
+* ESP32
 
+### Local Storage
+
+* SharedPreferences
+
+### IoT Device
+
+* ESP32-based Display Controller
+
+---
+
+## Architecture
+
+```text
 Android Application
-|
-| Wi-Fi / HTTP
-v
-ESP32
-|
-| Display Data
-v
-LED / Digital Display Board
+        │
+        │ Wi-Fi / HTTP
+        ▼
+ESP32 Display Controller
+        │
+        │ Display Data
+        ▼
+Hindustan Petroleum
+Digital Display Board
+```
 
-Technology Stack
+---
 
-Java
+## Project Structure
 
-Android SDK
+```text
+app/
+├── src/main/java
+│   ├── MainActivity.java
+│   ├── SettingsActivity.java
+│   ├── DisplayData.java
+│   ├── NetworkManager.java
+│   └── Utility Classes
+│
+├── src/main/res
+│   ├── layout
+│   ├── drawable
+│   ├── anim
+│   ├── values
+│   └── mipmap
+│
+├── AndroidManifest.xml
+└── build.gradle.kts
+```
 
-Android XML Layouts
+---
 
-Wi-Fi / HTTP
+## Requirements
 
-ESP32
+* Android Studio
+* Android SDK 24+
+* Java 8+
+* ESP32 Device
+* Digital Display Board
+* Wi-Fi Network
+* Android Device or Emulator
 
-SharedPreferences
+---
 
-Gradle / Kotlin DSL
+## Installation
 
-Project Structure
+### Clone Repository
 
-Hindustan-Peroleum-Display-Controller/
-├── app/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/example/hindustanpetroleum/
-│   │   │   ├── res/
-│   │   │   ├── keepRules/
-│   │   │   └── AndroidManifest.xml
-│   │   └── test/
-│   └── build.gradle.kts
-├── gradle/
-├── .gitignore
-├── build.gradle.kts
-├── gradle.properties
-├── gradlew
-├── gradlew.bat
-├── settings.gradle.kts
-└── README.md
-
-Requirements
-
-Android Studio
-
-Android SDK
-
-Java 8 or higher
-
-Android device or emulator
-
-ESP32-based display controller
-
-Wi-Fi network
-
-Installation
-
-1. Clone the Repository
-
+```bash
 git clone git@github.com:vishalbaluri/Hindustan-Peroleum-Display-Controller.git
+```
 
-2. Open the Project
+### Open Project
 
-Open Android Studio.
+1. Open the project in Android Studio.
+2. Select **Open Existing Project**.
+3. Select the cloned project directory.
+4. Allow Gradle synchronization to complete.
 
-Select Open Existing Project.
+### Configure Device
 
-Select the cloned project directory.
+1. Power on the ESP32 display controller.
+2. Connect the Android device to the required Wi-Fi network.
+3. Ensure communication between the Android application and ESP32 controller.
 
-Allow Gradle synchronization to complete.
+### Build Project
 
-3. Connect the Android Device
+```bash
+./gradlew build
+```
 
-Connect an Android device using USB debugging or use an Android emulator.
+### Run Application
 
-4. Configure the Network
+1. Connect an Android device or start an emulator.
+2. Build the application.
+3. Launch the application.
+4. Verify communication with the ESP32 display controller.
 
-Connect the Android device and ESP32 display controller to the required Wi-Fi network.
+---
 
-5. Build and Run
+## Usage
 
-Build the project and run the application from Android Studio.
-
-Usage
+### Step 1
 
 Launch the application.
 
-Configure the required display settings.
+### Step 2
 
-Connect the Android device to the same network as the ESP32 controller.
+Connect the Android device to the required Wi-Fi network.
 
-Verify communication with the display controller.
+### Step 3
 
-Enter or update fuel/display information.
+Verify the ESP32 display controller connection.
 
-Configure scrolling messages when required.
+### Step 4
+
+Enter or update the required display information.
+
+### Step 5
+
+Configure scrolling messages or announcements if required.
+
+### Step 6
 
 Send the updated information to the display controller.
 
-Verify the updated information on the connected display board.
+### Step 7
 
-Communication Flow
+Verify the updated information on the Hindustan Petroleum digital display.
 
-Operator
-|
-v
-Android Display Controller
-|
-| HTTP / Wi-Fi
-v
-ESP32 Display Controller
-|
-v
-Hindustan Petroleum Digital Display
+### Step 8
 
-Key Functionalities
+Modify and resend the information whenever an update is required.
 
-Digital display management
+---
 
-Fuel information updates
+## Permissions Used
 
-Scrolling text management
+* INTERNET
+* ACCESS_NETWORK_STATE
+* ACCESS_WIFI_STATE
 
-ESP32 communication
+---
 
-Wi-Fi-based display control
+## Key Functionalities
 
-Local configuration persistence
+* Digital display management
+* Fuel information management
+* Scrolling text management
+* Real-time display updates
+* ESP32 integration
+* Wi-Fi communication
+* Device connectivity monitoring
+* Local configuration persistence
 
-Real-time display content updates
+---
 
-Use Cases
+## Use Cases
 
-Petroleum Station Display Boards
+* Petroleum Station Display Boards
+* Fuel Price Displays
+* Fuel Information Boards
+* Customer Information Displays
+* Promotional Message Displays
+* Digital LED Signage
+* Petroleum Station Announcements
 
-Fuel Price Displays
+---
 
-Fuel Information Boards
+## Future Enhancements
 
-Customer Information Displays
+* Remote display monitoring
+* Multiple display controller support
+* Centralized station management
+* Cloud-based display synchronization
+* Scheduled display updates
+* Display health monitoring
+* Update and activity logs
 
-Promotional Message Displays
+---
 
-Scrolling LED Information Boards
+## Security Notes
 
-Security Considerations
+* Never commit passwords or private credentials.
+* Do not expose production device credentials in the source code.
+* Secure ESP32 communication in production environments.
+* Restrict access to display control functionality.
+* Use appropriate network security configurations.
 
-Do not commit passwords, API keys, private keys, or other sensitive credentials.
+---
 
-Keep device and network credentials outside source control where possible.
-
-Use appropriate network security controls for production deployments.
-
-Future Enhancements
-
-Centralized multi-station display management
-
-Remote display monitoring
-
-Cloud-based content synchronization
-
-Scheduled display updates
-
-Display health monitoring
-
-Activity and update logs
-
-Support for multiple ESP32 display controllers
-
-Author
+## Author
 
 Developed for Hindustan Petroleum Digital Display Management System.
