@@ -28,7 +28,7 @@ public class LoginActivity extends AppCompatActivity {
 
             if (username.equals("admin") && password.equals("1234")) {
                 // ✅ LOGIN SUCCESS: Go to MainActivity
-                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                Intent intent = new Intent(LoginActivity.this, SplashActivity.class);
                 startActivity(intent);
                 finish();  // optional: prevent going back to login screen
             } else {
