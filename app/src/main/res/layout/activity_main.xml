@@ -218,7 +218,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
 
                 <EditText
-                    android:id="@+id/editText10"
+                    android:id="@+id/editText7"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -267,7 +267,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
 
                 <EditText
-                    android:id="@+id/editText11"
+                    android:id="@+id/editText8"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -316,7 +316,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
 
                 <EditText
-                    android:id="@+id/editText12"
+                    android:id="@+id/editText9"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -365,7 +365,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
 
                 <EditText
-                    android:id="@+id/editText13"
+                    android:id="@+id/editText10"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -414,7 +414,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
 
                 <EditText
-                    android:id="@+id/editText14"
+                    android:id="@+id/editText11"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -495,7 +495,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText7"
+                    android:id="@+id/editText12"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -530,7 +530,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText8"
+                    android:id="@+id/editText13"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -565,7 +565,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText9"
+                    android:id="@+id/editText14"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
