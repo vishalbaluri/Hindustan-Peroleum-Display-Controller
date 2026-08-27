@@ -94,6 +94,41 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:gravity="center_vertical"
+                android:text=""
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:gravity="center"
+                android:text="TIME"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/editText2"
+                android:layout_width="110dp"
+                android:layout_height="36dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:hint="HH:MM:SS"
+                android:inputType="number"
+                android:maxLength="8" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
             android:layout_marginTop="10dp"
             android:padding="4dp">
 
@@ -105,36 +140,28 @@
                 android:text="STOCK AND PRICE AS ON"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck" />
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:gravity="center"
                 android:text="DATE"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginEnd="6dp"
-                tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck" />
+                android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/editText1"
                 android:layout_width="110dp"
                 android:layout_height="36dp"
                 android:background="#FFFFFF"
-                android:cursorVisible="true"
-                android:focusable="true"
-                android:focusableInTouchMode="true"
                 android:gravity="center"
                 android:hint="DD.MM.YY"
                 android:inputType="number"
-                android:maxLength="8"
-                android:minHeight="48dp"
-                tools:ignore="Autofill,HardcodedText,VisualLintTextFieldSize,DuplicateSpeakableTextCheck,TouchTargetSizeCheck,TextContrastCheck" />
+                android:maxLength="8" />
         </LinearLayout>
-
         <!-- ============ PRODUCT / OPENING STOCK / PRICE TABLE ============ -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -204,55 +231,6 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText2"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:background="#FFFFFF"
-                    android:gravity="center"
-                    android:hint="00000.0"
-                    android:inputType="numberDecimal"
-                    android:minHeight="48dp"
-                    android:textColor="#000000"
-                    tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
-
-                <EditText
-                    android:id="@+id/editText7"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:background="#FFFFFF"
-                    android:gravity="center"
-                    android:hint="00000.0"
-                    android:inputType="numberDecimal"
-                    android:minHeight="48dp"
-                    android:textColor="#000000"
-                    tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
-            </LinearLayout>
-
-            <!-- POWER -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:orientation="horizontal"
-                android:layout_marginBottom="6dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:background="@drawable/rounded_box"
-                    android:text="POWER"
-                    android:textColor="#000000"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:paddingStart="8dp"
-                    tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
-
-                <EditText
                     android:id="@+id/editText3"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
@@ -281,7 +259,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
             </LinearLayout>
 
-            <!-- DIESEL -->
+            <!-- POWER -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -294,7 +272,7 @@
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:background="@drawable/rounded_box"
-                    android:text="DIESEL"
+                    android:text="POWER"
                     android:textColor="#000000"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -330,7 +308,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
             </LinearLayout>
 
-            <!-- CNG (Kg) -->
+            <!-- DIESEL -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -343,7 +321,7 @@
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:background="@drawable/rounded_box"
-                    android:text="CNG (Kg)"
+                    android:text="DIESEL"
                     android:textColor="#000000"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -379,7 +357,7 @@
                     tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
             </LinearLayout>
 
-            <!-- RACER-2 -->
+            <!-- CNG (Kg) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
@@ -392,7 +370,7 @@
                     android:layout_weight="1"
                     android:gravity="center_vertical"
                     android:background="@drawable/rounded_box"
-                    android:text="RACER-2"
+                    android:text="CNG (Kg)"
                     android:textColor="#000000"
                     android:textSize="16sp"
                     android:textStyle="bold"
@@ -415,6 +393,55 @@
 
                 <EditText
                     android:id="@+id/editText11"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:hint="00000.0"
+                    android:inputType="numberDecimal"
+                    android:minHeight="48dp"
+                    android:textColor="#000000"
+                    tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
+            </LinearLayout>
+
+            <!-- RACER-2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/rounded_box"
+                    android:text="RACER-2"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:paddingStart="8dp"
+                    tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
+
+                <EditText
+                    android:id="@+id/editText7"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:background="#FFFFFF"
+                    android:gravity="center"
+                    android:hint="00000.0"
+                    android:inputType="numberDecimal"
+                    android:minHeight="48dp"
+                    android:textColor="#000000"
+                    tools:ignore="Autofill,HardcodedText,TouchTargetSizeCheck,TextContrastCheck" />
+
+                <EditText
+                    android:id="@+id/editText12"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -495,7 +522,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText12"
+                    android:id="@+id/editText13"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -530,7 +557,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText13"
+                    android:id="@+id/editText14"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -565,7 +592,7 @@
                     tools:ignore="HardcodedText,TextContrastCheck,TextSizeCheck,RtlSymmetry" />
 
                 <EditText
-                    android:id="@+id/editText14"
+                    android:id="@+id/editText15"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
