@@ -8,7 +8,6 @@ import android.net.ConnectivityManager;
 import android.net.LinkProperties;
 import android.net.RouteInfo;
 import android.os.Bundle;
-import android.os.Handler;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
@@ -33,9 +32,7 @@ import okhttp3.Response;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import android.content.SharedPreferences;
 
@@ -109,7 +106,7 @@ public class MainActivity extends AppCompatActivity {
         editTexts = new ArrayList<>();
         for (int id : new int[]{R.id.editText1, R.id.editText2, R.id.editText3, R.id.editText4, R.id.editText5,
                 R.id.editText6, R.id.editText7, R.id.editText8, R.id.editText9, R.id.editText10,
-                R.id.editText11, R.id.editText12, R.id.editText13, R.id.editText14,R.id.editText15}) {
+                R.id.editText11, R.id.editText12, R.id.editText13, R.id.editText14}) {
             EditText editText = findViewById(id);
             editTexts.add(editText);
         }
@@ -204,7 +201,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     private void setupEditTexts() {
-        for (int i = 2; i < editTexts.size(); i++) {
+        for (int i = 1; i < editTexts.size(); i++) {
             EditText editText = editTexts.get(i);
             editText.setFilters(new InputFilter[]{new InputFilter.LengthFilter(7)});
             editText.addTextChangedListener(new TextWatcher() {
@@ -216,39 +213,52 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
 
+
                 @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                 @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             });
         }
 
-        EditText dateEdit = editTexts.get(0);
-        EditText timeEdit = editTexts.get(1);
+        EditText editText1 = editTexts.get(0);
+        editText1.setInputType(InputType.TYPE_CLASS_NUMBER);
+        editText1.addTextChangedListener(new TextWatcher() {
+            private boolean isFormatting = false;
 
-        dateEdit.setInputType(InputType.TYPE_NULL);
-        timeEdit.setInputType(InputType.TYPE_NULL);
-        dateEdit.setFocusable(false);
-        timeEdit.setFocusable(false);
-
-        Handler handler = new Handler();
-        Runnable updateRunnable = new Runnable() {
             @Override
-            public void run() {
-                Calendar calendar = Calendar.getInstance();
+            public void afterTextChanged(Editable s) {
+                if (isFormatting || s == null) return;
 
-                int day = calendar.get(Calendar.DAY_OF_MONTH);
-                int month = calendar.get(Calendar.MONTH) + 1;
-                int year = calendar.get(Calendar.YEAR) % 100;
-                dateEdit.setText(String.format(Locale.getDefault(), "%02d.%02d.%02d", day, month, year));
+                String clean = s.toString().replace(".", "");
+                if (clean.length() > 6) return;
 
-                int hour = calendar.get(Calendar.HOUR_OF_DAY);
-                int minute = calendar.get(Calendar.MINUTE);
-                int second = calendar.get(Calendar.SECOND);
-                timeEdit.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", hour, minute, second));
+                isFormatting = true;
 
-                handler.postDelayed(this, 1000);
+                StringBuilder builder = new StringBuilder();
+                for (int i = 0; i < clean.length(); i++) {
+                    builder.append(clean.charAt(i));
+                    if ((i == 1 || i == 3) && i != clean.length() - 1) {
+                        builder.append('.');
+                    }
+                }
+
+                editText1.setText(builder.toString());
+                editText1.setSelection(builder.length());
+
+                if (clean.length() >= 4) {
+                    try {
+                        int day = Integer.parseInt(clean.substring(0, 2));
+                        int month = Integer.parseInt(clean.substring(2, 4));
+                        if (day < 1 || day > 31 || month < 1 || month > 12) {
+                            Toast.makeText(MainActivity.this, "Please enter a valid Date", Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (NumberFormatException ignored) {}
+                }
+                isFormatting = false;
             }
-        };
-        handler.post(updateRunnable);
+
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+        });
 
     }
 
@@ -276,16 +286,14 @@ public class MainActivity extends AppCompatActivity {
 
     private void sendData() {
         List<String> dataList = new ArrayList<>();
+        String topValue = editTexts.get(0).getText().toString().trim();
+        if (!topValue.isEmpty()) dataList.add("top=" + topValue);
 
-        String date = editTexts.get(0).getText().toString().trim();
-        String time = editTexts.get(1).getText().toString().trim();
-
-        if (!date.isEmpty()) dataList.add("top=" + date);
-        if (!time.isEmpty()) dataList.add("time=" + time);
-
-        for (int i = 2; i < editTexts.size(); i++) {
-            String v = editTexts.get(i).getText().toString().trim();
-            if (!v.isEmpty()) dataList.add("v" + (i - 1) + "=" + v);
+        for (int i = 1; i < editTexts.size(); i++) {
+            String value = editTexts.get(i).getText().toString().trim();
+            if (!value.isEmpty()) {
+                dataList.add("v" + i + "=" + value);
+            }
         }
 
         if (dataList.isEmpty()) {
@@ -294,9 +302,11 @@ public class MainActivity extends AppCompatActivity {
         }
 
         String url = "http://" + esp32Ip + "/update?" + String.join("&", dataList);
-        client.newCall(new Request.Builder().url(url).build()).enqueue(new BaseCallback() {
+        Request request = new Request.Builder().url(url).build();
+
+        client.newCall(request).enqueue(new BaseCallback() {
             @Override
-            public void onSuccess(Response r) {
+            public void onSuccess(Response response) {
                 runOnUiThread(() -> {
                     Toast.makeText(MainActivity.this, "Data sent and saved!", Toast.LENGTH_SHORT).show();
                     saveData();
@@ -304,8 +314,8 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
-            public void onHttpError(Response r) {
-                runOnUiThread(() -> Toast.makeText(MainActivity.this, "HTTP Error: " + r.code(), Toast.LENGTH_SHORT).show());
+            public void onHttpError(Response response) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "HTTP Error: " + response.code(), Toast.LENGTH_SHORT).show());
             }
 
             @Override
